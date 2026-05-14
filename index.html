@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bio Express 🧬 — Revisão para a Prova</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d1117;
+    --surface: #161b22;
+    --card: #1c2230;
+    --border: #2a3347;
+    --accent: #00e5a0;
+    --accent2: #7c6fff;
+    --accent3: #ff6b9d;
+    --accent4: #ffc94a;
+    --text: #e8eaf0;
+    --muted: #7a8499;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--text); font-family: 'DM Sans', sans-serif; font-size: 16px; line-height: 1.7; overflow-x: hidden; }
+
+  .hero { padding: 60px 24px 50px; text-align: center; background: radial-gradient(ellipse 80% 60% at 50% -10%, rgba(0,229,160,0.1), transparent), radial-gradient(ellipse 50% 40% at 80% 80%, rgba(124,111,255,0.07), transparent); border-bottom: 1px solid var(--border); }
+  .hero-badge { display: inline-block; background: rgba(0,229,160,0.1); border: 1px solid rgba(0,229,160,0.3); color: var(--accent); font-family: 'Syne', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; padding: 5px 14px; border-radius: 20px; margin-bottom: 20px; }
+  .hero h1 { font-family: 'Syne', sans-serif; font-size: clamp(2.2rem, 6vw, 3.6rem); font-weight: 800; letter-spacing: -0.02em; margin-bottom: 12px; }
+  .hero h1 span { color: var(--accent); }
+  .hero p { color: var(--muted); font-size: 1rem; max-width: 480px; margin: 0 auto 28px; }
+  .pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+  .pill { display: flex; align-items: center; gap: 7px; background: var(--surface); border: 1px solid var(--border); border-radius: 30px; padding: 7px 16px; font-size: 0.85rem; font-weight: 500; cursor: pointer; transition: all 0.2s; text-decoration: none; color: var(--text); }
+  .pill:hover { border-color: var(--accent); color: var(--accent); }
+  .dot { width: 8px; height: 8px; border-radius: 50%; }
+  .dg { background: var(--accent); } .dp { background: var(--accent2); } .dr { background: var(--accent3); }
+
+  .progress-bar-wrap { background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 24px; position: sticky; top: 0; z-index: 99; display: flex; align-items: center; gap: 12px; }
+  .progress-label { font-size: 0.75rem; color: var(--muted); white-space: nowrap; font-family: 'Syne', sans-serif; }
+  .progress-track { flex: 1; height: 4px; background: var(--border); border-radius: 10px; overflow: hidden; }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent2)); border-radius: 10px; width: 0%; transition: width 0.4s; }
+  .progress-pct { font-size: 0.75rem; color: var(--accent); font-weight: 600; min-width: 28px; }
+
+  .container { max-width: 820px; margin: 0 auto; padding: 0 24px; }
+  .section { padding: 56px 0; border-bottom: 1px solid var(--border); }
+
+  .sec-head { display: flex; align-items: flex-start; gap: 16px; margin-bottom: 32px; }
+  .sec-icon { width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; flex-shrink: 0; }
+  .ig { background: rgba(0,229,160,0.1); border: 1px solid rgba(0,229,160,0.2); }
+  .iq { background: rgba(124,111,255,0.1); border: 1px solid rgba(124,111,255,0.2); }
+  .ia { background: rgba(255,107,157,0.1); border: 1px solid rgba(255,107,157,0.2); }
+  .sec-head h2 { font-family: 'Syne', sans-serif; font-size: 1.55rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 3px; }
+  .sec-head p { color: var(--muted); font-size: 0.88rem; }
+
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 22px; margin-bottom: 14px; }
+  .card-title { font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 700; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .tag { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 2px 8px; border-radius: 6px; }
+  .tg { background: rgba(0,229,160,0.13); color: var(--accent); }
+  .tp { background: rgba(124,111,255,0.13); color: var(--accent2); }
+  .tr { background: rgba(255,107,157,0.13); color: var(--accent3); }
+  .ty { background: rgba(255,201,74,0.13); color: var(--accent4); }
+
+  .hl { border-left: 3px solid var(--accent); background: rgba(0,229,160,0.05); border-radius: 0 8px 8px 0; padding: 12px 16px; margin: 12px 0; font-size: 0.9rem; }
+  .hl.p { border-color: var(--accent2); background: rgba(124,111,255,0.05); }
+  .hl.r { border-color: var(--accent3); background: rgba(255,107,157,0.05); }
+  .hl.y { border-color: var(--accent4); background: rgba(255,201,74,0.05); }
+  .hl strong { color: var(--accent); }
+  .hl.p strong { color: var(--accent2); }
+  .hl.r strong { color: var(--accent3); }
+  .hl.y strong { color: var(--accent4); }
+
+  .formula { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 12px; font-size: 1.05rem; text-align: center; color: var(--accent4); margin: 10px 0; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 0.87rem; margin: 12px 0; }
+  th { background: rgba(255,255,255,0.03); font-family: 'Syne', sans-serif; font-size: 0.73rem; text-transform: uppercase; letter-spacing: 0.07em; padding: 9px 13px; text-align: left; border-bottom: 1px solid var(--border); color: var(--muted); }
+  td { padding: 9px 13px; border-bottom: 1px solid rgba(255,255,255,0.04); }
+  tr:last-child td { border-bottom: none; }
+
+  .g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media(max-width:580px){ .g2 { grid-template-columns: 1fr; } }
+
+  ul.nl { list-style: none; padding: 0; }
+  ul.nl li { padding: 6px 0 6px 20px; position: relative; font-size: 0.9rem; color: #bcc5d6; border-bottom: 1px solid rgba(255,255,255,0.04); }
+  ul.nl li:last-child { border-bottom: none; }
+  ul.nl li::before { content: '◆'; position: absolute; left: 0; font-size: 0.4rem; top: 12px; color: var(--accent); }
+  ul.nl.p li::before { color: var(--accent2); }
+  ul.nl.r li::before { color: var(--accent3); }
+
+  .acc-item { background: var(--card); border: 1px solid var(--border); border-radius: 12px; margin-bottom: 10px; overflow: hidden; }
+  .acc-btn { width: 100%; background: none; border: none; color: var(--text); padding: 15px 18px; text-align: left; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 10px; font-family: 'Syne', sans-serif; font-size: 0.92rem; font-weight: 700; transition: color 0.2s; }
+  .acc-btn:hover { color: var(--accent); }
+  .chevron { transition: transform 0.3s; color: var(--muted); font-size: 0.75rem; }
+  .acc-item.open .chevron { transform: rotate(180deg); }
+  .acc-body { max-height: 0; overflow: hidden; transition: max-height 0.35s ease; }
+  .acc-item.open .acc-body { max-height: 800px; }
+  .acc-content { padding: 0 18px 18px; font-size: 0.89rem; line-height: 1.75; color: #bcc5d6; }
+
+  .sg { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+  .sc { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px; transition: transform 0.18s, border-color 0.18s; position: relative; overflow: hidden; }
+  .sc:hover { transform: translateY(-2px); border-color: rgba(255,255,255,0.1); }
+  .sc::before { content:''; position:absolute; top:0; right:0; width:70px; height:70px; border-radius:50%; transform:translate(28px,-28px); opacity:0.13; }
+  .sc-down::before { background:var(--accent); }
+  .sc-turner::before { background:var(--accent3); }
+  .sc-klein::before { background:var(--accent2); }
+  .sc-edw::before { background:var(--accent4); }
+  .sc-pat::before { background:#ff8c69; }
+  .karyo { font-family: 'Syne', sans-serif; font-size: 1.2rem; font-weight: 800; margin-bottom: 4px; }
+  .sc-down .karyo { color: var(--accent); }
+  .sc-turner .karyo { color: var(--accent3); }
+  .sc-klein .karyo { color: var(--accent2); }
+  .sc-edw .karyo { color: var(--accent4); }
+  .sc-pat .karyo { color: #ff8c69; }
+  .sc-name { font-weight: 600; font-size: 0.9rem; margin-bottom: 10px; }
+  .sc-list { list-style: none; font-size: 0.8rem; color: #9aa5bb; }
+  .sc-list li { margin-bottom: 3px; }
+  .sc-list li::before { content: '→ '; color: var(--muted); }
+
+  .quiz-wrap { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 28px; margin-top: 48px; }
+  .quiz-head { font-family: 'Syne', sans-serif; font-size: 1.2rem; font-weight: 800; color: var(--accent4); margin-bottom: 4px; }
+  .quiz-sub { color: var(--muted); font-size: 0.85rem; margin-bottom: 24px; }
+  .qblock { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px; display: none; }
+  .qblock.active { display: block; animation: fadeIn 0.25s ease; }
+  @keyframes fadeIn { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:translateY(0); } }
+  .qnum { font-size: 0.72rem; color: var(--muted); font-family: 'Syne', sans-serif; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 7px; }
+  .qtext { font-weight: 500; margin-bottom: 14px; font-size: 0.93rem; }
+  .opts { display: flex; flex-direction: column; gap: 7px; }
+  .opt { background: var(--card); border: 1.5px solid var(--border); border-radius: 9px; padding: 10px 14px; cursor: pointer; font-size: 0.86rem; transition: all 0.15s; text-align: left; color: var(--text); }
+  .opt:hover:not(:disabled) { border-color: var(--accent2); color: var(--accent2); }
+  .opt.correct { border-color: var(--accent); background: rgba(0,229,160,0.09); color: var(--accent); }
+  .opt.wrong { border-color: var(--accent3); background: rgba(255,107,157,0.07); color: var(--accent3); }
+  .qfeedback { font-size: 0.83rem; margin-top: 10px; padding: 9px 13px; border-radius: 7px; display: none; }
+  .qfeedback.show { display: block; }
+  .qfeedback.ok { background: rgba(0,229,160,0.07); color: var(--accent); }
+  .qfeedback.nok { background: rgba(255,107,157,0.07); color: #ff9db8; }
+  .quiz-nav { display: flex; align-items: center; justify-content: space-between; margin-top: 18px; }
+  .btn { background: var(--accent); color: #000; font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.85rem; border: none; border-radius: 9px; padding: 9px 20px; cursor: pointer; transition: all 0.18s; }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0,229,160,0.25); }
+  .btn:disabled { opacity: 0.3; cursor: not-allowed; transform: none; box-shadow: none; }
+  .btn.sec { background: transparent; color: var(--muted); border: 1px solid var(--border); }
+  .btn.sec:hover { border-color: var(--muted); color: var(--text); box-shadow: none; }
+  .score-n { font-family: 'Syne', sans-serif; font-size: 2.2rem; font-weight: 800; color: var(--accent4); }
+
+  .cli { display: flex; align-items: flex-start; gap: 11px; padding: 9px 0; border-bottom: 1px solid rgba(255,255,255,0.04); cursor: pointer; user-select: none; }
+  .cli:last-child { border-bottom: none; }
+  .cb { width: 19px; height: 19px; border: 2px solid var(--border); border-radius: 5px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; transition: all 0.2s; margin-top: 3px; font-size: 0.65rem; }
+  .cli.chk .cb { background: var(--accent); border-color: var(--accent); color: #000; }
+  .cli.chk .cl { text-decoration: line-through; color: var(--muted); }
+  .cl { font-size: 0.88rem; }
+
+  strong { color: var(--text); }
+  em { color: var(--accent4); font-style: normal; font-weight: 500; }
+  .divider { height: 1px; background: var(--border); margin: 18px 0; }
+  .sub-head { font-family: 'Syne', sans-serif; font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.09em; color: var(--muted); margin: 24px 0 12px; }
+
+  .footer { text-align: center; padding: 36px 24px; color: var(--muted); font-size: 0.82rem; }
+  .footer span { color: var(--accent3); }
+
+  #scrollTop { position: fixed; bottom: 22px; right: 22px; width: 40px; height: 40px; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; color: var(--muted); cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.2s; z-index: 200; opacity: 0; font-size: 1rem; }
+  #scrollTop.show { opacity: 1; }
+  #scrollTop:hover { color: var(--text); transform: translateY(-2px); }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-badge">🧬 Revisão · 3º Ano EM · Prova Amanhã</div>
+  <h1>Bio <span>Express</span></h1>
+  <p>Só o que realmente cai na prova — sem enrolação.</p>
+  <div class="pills">
+    <a href="#interacoes" class="pill"><span class="dot dg"></span>Interações Gênicas</a>
+    <a href="#quantitativa" class="pill"><span class="dot dp"></span>Herança Quantitativa</a>
+    <a href="#anomalias" class="pill"><span class="dot dr"></span>Anomalias Cromossômicas</a>
+    <a href="#quiz" class="pill">⚡ Quiz</a>
+  </div>
+</div>
+
+<div class="progress-bar-wrap">
+  <span class="progress-label">Progresso</span>
+  <div class="progress-track"><div class="progress-fill" id="pf"></div></div>
+  <span class="progress-pct" id="pp">0%</span>
+</div>
+
+<!-- INTERAÇÕES GÊNICAS -->
+<div id="interacoes">
+<div class="container"><div class="section">
+  <div class="sec-head">
+    <div class="sec-icon ig">🔬</div>
+    <div>
+      <h2>Interações Gênicas</h2>
+      <p>Dois genes não alelos controlam a mesma característica</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">O que é? <span class="tag tg">Conceito</span></div>
+    <p style="font-size:0.91rem;color:#bcc5d6;">Quando <strong>dois genes em loci diferentes</strong> atuam juntos para determinar uma mesma característica. O resultado são proporções fenotípicas em F2 <em>diferentes</em> de 9:3:3:1.</p>
+    <div class="hl">
+      <strong>Regra prática:</strong> Proporção diferente de 9:3:3:1 em F2 → interação gênica. Some os números: sempre dá 16 (= 4² = 2 pares de genes).
+    </div>
+  </div>
+
+  <p class="sub-head">Os tipos que caem no EM</p>
+
+  <div class="acc-item open" id="a1">
+    <button class="acc-btn" onclick="tog('a1')">
+      <span>🔗 Genes Complementares — proporção 9:7</span><span class="chevron">▼</span>
+    </button>
+    <div class="acc-body"><div class="acc-content">
+      <p>Os dois genes precisam ter <strong>pelo menos um alelo dominante cada</strong> para que o fenótipo apareça. Se faltar qualquer um dos dominantes → fenótipo alternativo.</p>
+      <div class="formula">9 A_B_ : 7 (A_bb + aaB_ + aabb)</div>
+      <div class="hl"><strong>Exemplo clássico:</strong> Cor de flor em <em>Lathyrus odoratus</em>. Precisa de A_ <strong>e</strong> B_ juntos para ser colorida. Sem qualquer um dos dois → branca.</div>
+    </div></div>
+  </div>
+
+  <div class="acc-item" id="a2">
+    <button class="acc-btn" onclick="tog('a2')">
+      <span>🚫 Epistasia Recessiva — proporção 9:3:4</span><span class="chevron">▼</span>
+    </button>
+    <div class="acc-body"><div class="acc-content">
+      <p>O genótipo <strong>homozigoto recessivo (aa)</strong> bloqueia a expressão do outro gene, independente do que ele seja.</p>
+      <div class="formula">9 A_B_ : 3 A_bb : 4 aa__</div>
+      <div class="hl"><strong>Exemplo clássico:</strong> Cor de pelagem em camundongos. <em>aa</em> → albino (sem pigmento), mesmo que tenha B_ ou bb.</div>
+    </div></div>
+  </div>
+
+  <div class="acc-item" id="a3">
+    <button class="acc-btn" onclick="tog('a3')">
+      <span>⛔ Epistasia Dominante — proporção 12:3:1</span><span class="chevron">▼</span>
+    </button>
+    <div class="acc-body"><div class="acc-content">
+      <p>O genótipo <strong>dominante (A_)</strong> bloqueia a expressão do outro gene.</p>
+      <div class="formula">12 A___ : 3 aaB_ : 1 aabb</div>
+      <div class="hl"><strong>Exemplo clássico:</strong> Cor de plumagem em galinhas. Gene A_ (branco inibidor dominante) mascara a cor que B produziria.</div>
+    </div></div>
+  </div>
+
+  <div class="acc-item" id="a4">
+    <button class="acc-btn" onclick="tog('a4')">
+      <span>🔄 Pleiotropia — 1 gene, várias características</span><span class="chevron">▼</span>
+    </button>
+    <div class="acc-body"><div class="acc-content">
+      <p>O <strong>inverso</strong> da interação gênica: um <em>único gene</em> afeta <strong>múltiplas características</strong> ao mesmo tempo.</p>
+      <div class="hl"><strong>Exemplo:</strong> Fenilcetonúria — um gene afeta metabolismo, sistema nervoso e pigmentação simultaneamente.</div>
+      <div class="hl p"><strong>Exemplo:</strong> Síndrome de Marfan — um gene da fibrilina afeta ossos, olhos e coração ao mesmo tempo.</div>
+    </div></div>
+  </div>
+
+  <div class="card" style="margin-top:18px;">
+    <div class="card-title">📊 Tabela-Resumo <span class="tag tg">Cola mental</span></div>
+    <table>
+      <tr><th>Tipo</th><th>Proporção F2</th><th>Fenótipos</th></tr>
+      <tr><td>Mendeliana (sem interação)</td><td>9 : 3 : 3 : 1</td><td>4</td></tr>
+      <tr><td>Genes complementares</td><td>9 : 7</td><td>2</td></tr>
+      <tr><td>Epistasia recessiva</td><td>9 : 3 : 4</td><td>3</td></tr>
+      <tr><td>Epistasia dominante</td><td>12 : 3 : 1</td><td>3</td></tr>
+    </table>
+    <div class="hl y" style="margin-top:12px;"><strong>Dica:</strong> A soma sempre dá 16. Se a questão der proporção, identifique o tipo pelo padrão — 7, 4 e 1 são os números que "fogem" do padrão mendeliano.</div>
+  </div>
+</div></div></div>
+
+<!-- HERANÇA QUANTITATIVA -->
+<div id="quantitativa">
+<div class="container"><div class="section">
+  <div class="sec-head">
+    <div class="sec-icon iq">📈</div>
+    <div>
+      <h2>Herança Quantitativa</h2>
+      <p>Poligenia — vários genes para uma característica, variação contínua</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Conceito <span class="tag tp">Base</span></div>
+    <p style="font-size:0.91rem;color:#bcc5d6;">Uma característica é controlada por <strong>vários pares de genes independentes</strong>, cada um com efeito <em>aditivo igual</em>. O resultado é uma <strong>variação contínua</strong> — gradação de fenótipos, não categorias.</p>
+    <div class="hl p"><strong>Características-chave:</strong> alelos dominantes se somam sem dominância entre genes; ambiente pode influenciar o fenótipo; distribuição em curva normal (sino de Gauss).</div>
+  </div>
+
+  <div class="g2">
+    <div class="card">
+      <p style="font-size:0.82rem;color:var(--muted);font-weight:600;margin-bottom:8px;">Qualitativa (Mendel)</p>
+      <ul class="nl">
+        <li>Poucos genes</li>
+        <li>Variação <strong>descontínua</strong></li>
+        <li>Categorias definidas</li>
+        <li>Ex: albinismo, tipo sanguíneo</li>
+      </ul>
+    </div>
+    <div class="card">
+      <p style="font-size:0.82rem;color:var(--accent2);font-weight:600;margin-bottom:8px;">Quantitativa ✓</p>
+      <ul class="nl p">
+        <li>Muitos genes</li>
+        <li>Variação <strong>contínua</strong></li>
+        <li>Gradiente de fenótipos</li>
+        <li>Ex: altura, cor de pele, peso</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🏆 Exemplo que mais cai: Cor da Pele <span class="tag ty">Decorar</span></div>
+    <p style="font-size:0.91rem;color:#bcc5d6;margin-bottom:12px;">Modelo com <strong>3 pares de genes</strong> (A, B, C). Cada letra maiúscula = uma dose de melanina. Cruzamento AaBbCc × AaBbCc:</p>
+    <table>
+      <tr><th>Nº de dominantes</th><th>Tom de pele</th></tr>
+      <tr><td>0 (aabbcc)</td><td>Muito claro</td></tr>
+      <tr><td>1 ou 2</td><td>Claro / Intermediário claro</td></tr>
+      <tr><td>3</td><td>Intermediário — o mais frequente!</td></tr>
+      <tr><td>4 ou 5</td><td>Intermediário escuro / Escuro</td></tr>
+      <tr><td>6 (AABBCC)</td><td>Muito escuro</td></tr>
+    </table>
+    <div class="hl p" style="margin-top:12px;"><strong>Curva normal:</strong> extremos (0 ou 6 dominantes) são raros; o intermediário (3) é o mais frequente. Isso forma o "sino de Gauss".</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🔢 Fórmulas <span class="tag tp">Calcule rápido</span></div>
+    <div class="g2">
+      <div>
+        <p style="font-size:0.8rem;color:var(--muted);margin-bottom:6px;">Nº de fenótipos em F2:</p>
+        <div class="formula">2n + 1</div>
+        <p style="font-size:0.78rem;color:#9aa5bb;text-align:center;">n = nº de pares de genes</p>
+      </div>
+      <div>
+        <p style="font-size:0.8rem;color:var(--muted);margin-bottom:6px;">Total de combinações em F2:</p>
+        <div class="formula">4ⁿ</div>
+        <p style="font-size:0.78rem;color:#9aa5bb;text-align:center;">n = nº de pares de genes</p>
+      </div>
+    </div>
+    <table style="margin-top:12px;">
+      <tr><th>Pares (n)</th><th>Fenótipos (2n+1)</th><th>Combinações (4ⁿ)</th></tr>
+      <tr><td>1</td><td>3</td><td>4</td></tr>
+      <tr><td>2</td><td>5</td><td>16</td></tr>
+      <tr><td>3</td><td>7</td><td>64</td></tr>
+    </table>
+    <div class="hl y" style="margin-top:12px;"><strong>Na prova:</strong> costumam dar um valor e pedir o outro. Ex: "7 fenótipos" → n=3 → 64 combinações.</div>
+  </div>
+</div></div></div>
+
+<!-- ANOMALIAS CROMOSSÔMICAS -->
+<div id="anomalias">
+<div class="container"><div class="section">
+  <div class="sec-head">
+    <div class="sec-icon ia">🧫</div>
+    <div>
+      <h2>Anomalias Cromossômicas</h2>
+      <p>Alterações no número ou na estrutura dos cromossomos</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Tipos <span class="tag tr">Visão geral</span></div>
+    <div class="g2">
+      <div>
+        <p style="font-size:0.82rem;color:var(--accent3);font-weight:600;margin-bottom:8px;">Numéricas</p>
+        <ul class="nl r">
+          <li><strong>Trissomia (2n+1):</strong> cromossomo extra — Down, Edwards, Patau</li>
+          <li><strong>Monossomia (2n−1):</strong> falta um — Turner</li>
+          <li>Causa: <strong>não-disjunção</strong> na meiose</li>
+        </ul>
+      </div>
+      <div>
+        <p style="font-size:0.82rem;color:var(--muted);font-weight:600;margin-bottom:8px;">Estruturais</p>
+        <ul class="nl">
+          <li><strong>Deleção:</strong> perda de segmento</li>
+          <li><strong>Duplicação:</strong> repetição de segmento</li>
+          <li><strong>Inversão:</strong> segmento invertido</li>
+          <li><strong>Translocação:</strong> segmento muda de cromossomo</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <p class="sub-head">Síndromes que caem na prova</p>
+
+  <div class="sg">
+    <div class="sc sc-down">
+      <div class="karyo">47, XX(XY) +21</div>
+      <div class="sc-name">Síndrome de Down — Trissomia 21</div>
+      <ul class="sc-list">
+        <li>Deficiência intelectual leve/moderada</li>
+        <li>Olhos amendoados (prega epicântica)</li>
+        <li>Hipotonia muscular</li>
+        <li>Cardiopatia congênita (~40%)</li>
+        <li>Prega palmar única</li>
+        <li>Risco ↑ com idade materna</li>
+        <li>Mais comum (≈ 1:700)</li>
+      </ul>
+    </div>
+
+    <div class="sc sc-turner">
+      <div class="karyo">45, X0</div>
+      <div class="sc-name">Síndrome de Turner — Monossomia X</div>
+      <ul class="sc-list">
+        <li>Apenas em <strong>mulheres</strong></li>
+        <li>Baixa estatura</li>
+        <li>Pescoço alado (pterígio do pescoço)</li>
+        <li>Gônadas rudimentares → infertilidade</li>
+        <li>Sem desenvolvimento puberal espontâneo</li>
+        <li>Inteligência geralmente normal</li>
+      </ul>
+    </div>
+
+    <div class="sc sc-klein">
+      <div class="karyo">47, XXY</div>
+      <div class="sc-name">Síndrome de Klinefelter</div>
+      <ul class="sc-list">
+        <li>Apenas em <strong>homens</strong></li>
+        <li>Testículos pequenos → infertilidade</li>
+        <li>Ginecomastia (mamas desenvolvidas)</li>
+        <li>Estatura alta</li>
+        <li>Leve redução da inteligência</li>
+      </ul>
+    </div>
+
+    <div class="sc sc-edw">
+      <div class="karyo">47, XX(XY) +18</div>
+      <div class="sc-name">Síndrome de Edwards — Trissomia 18</div>
+      <ul class="sc-list">
+        <li>Grave — baixa sobrevida</li>
+        <li>Dedos sobrepostos</li>
+        <li>Microcefalia</li>
+        <li>Múltiplas malformações</li>
+      </ul>
+    </div>
+
+    <div class="sc sc-pat">
+      <div class="karyo">47, XX(XY) +13</div>
+      <div class="sc-name">Síndrome de Patau — Trissomia 13</div>
+      <ul class="sc-list">
+        <li>Muito grave — alta mortalidade</li>
+        <li>Fenda lábio-palatina</li>
+        <li>Polidactilia</li>
+        <li>Microcefalia</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="hl y" style="margin-top:18px;">
+    <strong>Como decorar:</strong> Down = +21 (mais famosa). Turner = 45,X (só um X, é mulher). Klinefelter = XXY (homem com X extra). Edwards = +18. Patau = +13.
+  </div>
+
+  <p class="sub-head" style="margin-top:28px;">Não-Disjunção — o mecanismo</p>
+
+  <div class="card">
+    <div class="card-title">⚠️ Como ocorre <span class="tag ty">Mecanismo cobrado</span></div>
+    <p style="font-size:0.91rem;color:#bcc5d6;margin-bottom:12px;">Na meiose, os cromossomos homólogos deveriam se separar. Quando não se separam, geram gametas com número errado de cromossomos.</p>
+    <table>
+      <tr><th>Gameta anômalo</th><th>+ gameta normal (n)</th><th>Resultado</th></tr>
+      <tr><td>n+1 (extra)</td><td>+ n</td><td>2n+1 → Trissomia</td></tr>
+      <tr><td>n−1 (faltando)</td><td>+ n</td><td>2n−1 → Monossomia</td></tr>
+    </table>
+    <div class="hl r" style="margin-top:12px;"><strong>Atenção:</strong> Monossomias autossômicas são letais. A monossomia viável mais conhecida é a dos cromossomos sexuais: Síndrome de Turner (45,X).</div>
+  </div>
+
+  <p class="sub-head" style="margin-top:28px;">Anomalias Estruturais — só o essencial</p>
+
+  <div class="card">
+    <table>
+      <tr><th>Tipo</th><th>O que acontece</th><th>Exemplo cobrado</th></tr>
+      <tr><td><strong>Deleção</strong></td><td>Perda de um segmento</td><td>Sd. do Miado do Gato — del(5p), choro parecido com miado</td></tr>
+      <tr><td><strong>Duplicação</strong></td><td>Repetição de segmento</td><td>Bar em <em>Drosophila</em> — reduz facetas do olho</td></tr>
+      <tr><td><strong>Inversão</strong></td><td>Segmento gira 180° no mesmo cromossomo</td><td>Sem exemplo obrigatório no EM</td></tr>
+      <tr><td><strong>Translocação</strong></td><td>Segmento passa para outro cromossomo</td><td>Down por translocação (21 funde com 14) — 46 cromossomos, mas material extra</td></tr>
+    </table>
+  </div>
+</div></div></div>
+
+<!-- CHECKLIST -->
+<div class="container"><div class="section">
+  <div class="sec-head">
+    <div class="sec-icon" style="background:rgba(255,201,74,0.1);border:1px solid rgba(255,201,74,0.2);">✅</div>
+    <div><h2 style="color:var(--accent4);">Checklist</h2><p>Marque o que você já domina</p></div>
+  </div>
+  <div class="card">
+    <p class="sub-head" style="margin-top:0;">Interações Gênicas</p>
+    <div class="cli" onclick="chk(this)"><span class="cb"></span><span class="cl">Sei identificar interação gênica pela proporção ≠ 9:3:3:1 em F2</span></div>
+    <div class="cli" onclick="chk(this)"><span class="cb"></span><span class="cl">Sei a proporção 9:7 — genes complementares</span></div>
+    <div class="cli" onclick="chk(this)"><span class="cb"></span><span class="cl">Sei a proporção 9:3:4 — epistasia recessiva</span></div>
+    <div class="cli" onclick="chk(this)"><span class="cb"></span><span class="cl">Sei a proporção 12:3:1 — epistasia dominante</span></div>
+    <div class="cli" onclick="chk(this)"><span class="cb"></span><span class="cl">Sei o que é pleiotropia (1 gene → múltiplas características)</span></div>
+    <p class="sub-head">Herança Quantitativa</p>
+    <div class="cli" onclick="chk(this)"><span class="cb"></span><span class="cl">Sei a diferença entre variação contínua e descontínua</span></div>
+    <div class="cli" onclick="chk(this)"><span class="cb"></span><span class="cl">Consigo usar as fórmulas 2n+1 e 4ⁿ</span></div>
+    <div class="cli" onclick="chk(this)"><span class="cb"></span><span class="cl">Conheço o exemplo da cor de pele (3 pares → 7 fenótipos)</span></div>
+    <p class="sub-head">Anomalias Cromossômicas</p>
+    <div class="cli" onclick="chk(this)"><span class="cb"></span><span class="cl">Sei cariótipo + características de Down, Turner e Klinefelter</span></div>
+    <div class="cli" onclick="chk(this)"><span class="cb"></span><span class="cl">Sei o mecanismo de não-disjunção</span></div>
+    <div class="cli" onclick="chk(this)"><span class="cb"></span><span class="cl">Sei os 4 tipos de anomalia estrutural e pelo menos 1 exemplo cada</span></div>
+  </div>
+</div></div>
+
+<!-- QUIZ -->
+<div id="quiz">
+<div class="container"><div class="section" style="padding-bottom:80px;">
+  <div class="quiz-wrap">
+    <div class="quiz-head">⚡ Quiz Rápido</div>
+    <div class="quiz-sub" id="qs">8 questões direto ao ponto — veja se você tá preparada!</div>
+
+    <div class="qblock active" data-q="1">
+      <div class="qnum">Questão 1 de 8</div>
+      <div class="qtext">Cruzamento F1×F1 dihíbrido gerou proporção 9:7 em F2. Isso indica:</div>
+      <div class="opts">
+        <button class="opt" onclick="ans(this,false)">A) Epistasia dominante</button>
+        <button class="opt" onclick="ans(this,true)">B) Genes complementares — ambos os dominantes são necessários</button>
+        <button class="opt" onclick="ans(this,false)">C) Epistasia recessiva</button>
+        <button class="opt" onclick="ans(this,false)">D) Pleiotropia</button>
+      </div>
+      <div class="qfeedback">9:7 = genes complementares. Só A_B_ expressa o fenótipo dominante; os outros 7 (A_bb + aaB_ + aabb) têm o fenótipo alternativo.</div>
+    </div>
+
+    <div class="qblock" data-q="2">
+      <div class="qnum">Questão 2 de 8</div>
+      <div class="qtext">O cariótipo 45,X0 corresponde a qual síndrome e qual o sexo do portador?</div>
+      <div class="opts">
+        <button class="opt" onclick="ans(this,false)">A) Klinefelter — homem</button>
+        <button class="opt" onclick="ans(this,true)">B) Turner — mulher</button>
+        <button class="opt" onclick="ans(this,false)">C) Down — qualquer sexo</button>
+        <button class="opt" onclick="ans(this,false)">D) Patau — qualquer sexo</button>
+      </div>
+      <div class="qfeedback">45,X0 = Turner. Presença de X (sem Y) → fenotipicamente feminino. Características: baixa estatura, pescoço alado, infertilidade.</div>
+    </div>
+
+    <div class="qblock" data-q="3">
+      <div class="qnum">Questão 3 de 8</div>
+      <div class="qtext">Herança quantitativa com 3 pares de genes. Cruzamento AaBbCc × AaBbCc. Quantos fenótipos em F2?</div>
+      <div class="opts">
+        <button class="opt" onclick="ans(this,false)">A) 5</button>
+        <button class="opt" onclick="ans(this,true)">B) 7</button>
+        <button class="opt" onclick="ans(this,false)">C) 9</button>
+        <button class="opt" onclick="ans(this,false)">D) 64</button>
+      </div>
+      <div class="qfeedback">Fórmula 2n+1. Com n=3: 2×3+1 = 7 fenótipos (de 0 a 6 alelos dominantes).</div>
+    </div>
+
+    <div class="qblock" data-q="4">
+      <div class="qnum">Questão 4 de 8</div>
+      <div class="qtext">A proporção 9:3:4 em F2 indica qual tipo de interação gênica?</div>
+      <div class="opts">
+        <button class="opt" onclick="ans(this,false)">A) Genes complementares</button>
+        <button class="opt" onclick="ans(this,false)">B) Epistasia dominante</button>
+        <button class="opt" onclick="ans(this,true)">C) Epistasia recessiva</button>
+        <button class="opt" onclick="ans(this,false)">D) Pleiotropia</button>
+      </div>
+      <div class="qfeedback">9:3:4 = epistasia recessiva. O genótipo aa bloqueia o outro gene. 9 A_B_ e 3 A_bb normais; 4 aa__ são todos iguais (bloqueados).</div>
+    </div>
+
+    <div class="qblock" data-q="5">
+      <div class="qnum">Questão 5 de 8</div>
+      <div class="qtext">Um gene que afeta o metabolismo, o sistema nervoso e a pigmentação ao mesmo tempo é exemplo de:</div>
+      <div class="opts">
+        <button class="opt" onclick="ans(this,false)">A) Epistasia dominante</button>
+        <button class="opt" onclick="ans(this,false)">B) Herança quantitativa</button>
+        <button class="opt" onclick="ans(this,true)">C) Pleiotropia</button>
+        <button class="opt" onclick="ans(this,false)">D) Genes complementares</button>
+      </div>
+      <div class="qfeedback">Pleiotropia = 1 gene → múltiplas características. Exemplo clássico: fenilcetonúria afeta nervoso, pigmentação e metabolismo de fenilalanina.</div>
+    </div>
+
+    <div class="qblock" data-q="6">
+      <div class="qnum">Questão 6 de 8</div>
+      <div class="qtext">Sobre a Síndrome de Klinefelter, qual alternativa está ERRADA?</div>
+      <div class="opts">
+        <button class="opt" onclick="ans(this,false)">A) Cariótipo 47,XXY</button>
+        <button class="opt" onclick="ans(this,true)">B) Afeta apenas mulheres</button>
+        <button class="opt" onclick="ans(this,false)">C) Ginecomastia e testículos pequenos</button>
+        <button class="opt" onclick="ans(this,false)">D) Infertilidade</button>
+      </div>
+      <div class="qfeedback">Klinefelter afeta HOMENS (47,XXY — tem Y, é masculino). Não confunda: Turner afeta mulheres. Klinefelter: homem com X extra, ginecomastia, infertilidade.</div>
+    </div>
+
+    <div class="qblock" data-q="7">
+      <div class="qnum">Questão 7 de 8</div>
+      <div class="qtext">Qual a principal causa das trissomias como a Síndrome de Down?</div>
+      <div class="opts">
+        <button class="opt" onclick="ans(this,false)">A) Deleção cromossômica</button>
+        <button class="opt" onclick="ans(this,false)">B) Mutação gênica pontual</button>
+        <button class="opt" onclick="ans(this,true)">C) Não-disjunção na meiose</button>
+        <button class="opt" onclick="ans(this,false)">D) Translocação robertsoniana</button>
+      </div>
+      <div class="qfeedback">Não-disjunção: cromossomos não se separam na meiose → gameta n+1 + gameta normal = zigoto 2n+1. Frequência aumenta com a idade materna.</div>
+    </div>
+
+    <div class="qblock" data-q="8">
+      <div class="qnum">Questão 8 de 8</div>
+      <div class="qtext">A Síndrome do Miado do Gato (Cri-du-chat) é causada por qual tipo de anomalia cromossômica?</div>
+      <div class="opts">
+        <button class="opt" onclick="ans(this,false)">A) Trissomia do cromossomo 5</button>
+        <button class="opt" onclick="ans(this,true)">B) Deleção no braço curto do cromossomo 5</button>
+        <button class="opt" onclick="ans(this,false)">C) Translocação entre 5 e 13</button>
+        <button class="opt" onclick="ans(this,false)">D) Monossomia do cromossomo 5</button>
+      </div>
+      <div class="qfeedback">Cri-du-chat = del(5p) — deleção no braço curto (p) do cromossomo 5. É anomalia ESTRUTURAL. O choro parecido com miado de gato é o sinal clínico mais característico.</div>
+    </div>
+
+    <div class="qblock" data-q="result" style="text-align:center; padding:28px 20px;">
+      <div style="font-size:2.4rem;margin-bottom:10px;">🎉</div>
+      <div class="quiz-head" style="margin-bottom:4px;">Resultado</div>
+      <div class="score-n" id="sn"></div>
+      <div id="sm" style="color:var(--muted);font-size:0.88rem;margin-top:6px;"></div>
+      <button class="btn" onclick="restart()" style="margin-top:18px;">🔁 Refazer</button>
+    </div>
+
+    <div class="quiz-nav">
+      <button class="btn sec" id="bp" onclick="prev()" disabled>← Anterior</button>
+      <span style="font-size:0.78rem;color:var(--muted);" id="qc">1 / 8</span>
+      <button class="btn" id="bn" onclick="nxt()" disabled>Próxima →</button>
+    </div>
+  </div>
+</div></div></div>
+
+<div class="footer">Feito com <span>♥</span> — vai arrasar amanhã! 🧬</div>
+<button id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+  window.addEventListener('scroll', () => {
+    const p = Math.round(window.scrollY / (document.body.scrollHeight - window.innerHeight) * 100);
+    document.getElementById('pf').style.width = p + '%';
+    document.getElementById('pp').textContent = p + '%';
+    document.getElementById('scrollTop').classList.toggle('show', window.scrollY > 400);
+  });
+
+  function tog(id) { document.getElementById(id).classList.toggle('open'); }
+
+  function chk(el) {
+    el.classList.toggle('chk');
+    el.querySelector('.cb').textContent = el.classList.contains('chk') ? '✓' : '';
+  }
+
+  let cur = 1, score = 0, amap = {};
+  const TOTAL = 8;
+
+  function ans(btn, ok) {
+    const q = btn.closest('.qblock');
+    const n = parseInt(q.dataset.q);
+    if (amap[n]) return;
+    amap[n] = true;
+    q.querySelectorAll('.opt').forEach(o => o.disabled = true);
+    const fb = q.querySelector('.qfeedback');
+    fb.classList.add('show');
+    if (ok) {
+      btn.classList.add('correct'); fb.classList.add('ok');
+      fb.textContent = '✅ Correto! ' + fb.textContent; score++;
+    } else {
+      btn.classList.add('wrong'); fb.classList.add('nok');
+      fb.textContent = '❌ ' + fb.textContent;
+      q.querySelectorAll('.opt').forEach(o => { if (o.getAttribute('onclick').includes('true')) o.classList.add('correct'); });
+    }
+    document.getElementById('bn').disabled = false;
+  }
+
+  function goQ(n) {
+    document.querySelectorAll('.qblock').forEach(q => q.classList.remove('active'));
+    cur = n;
+    if (n > TOTAL) { showRes(); return; }
+    document.querySelector(`.qblock[data-q="${n}"]`).classList.add('active');
+    document.getElementById('qc').textContent = n + ' / ' + TOTAL;
+    document.getElementById('bp').disabled = n === 1;
+    document.getElementById('bn').disabled = !amap[n];
+    document.getElementById('bn').textContent = n === TOTAL ? 'Ver Resultado →' : 'Próxima →';
+  }
+
+  function nxt() { goQ(cur < TOTAL ? cur + 1 : TOTAL + 1); }
+  function prev() { if (cur > 1) goQ(cur - 1); }
+
+  function showRes() {
+    document.querySelectorAll('.qblock').forEach(q => q.classList.remove('active'));
+    document.querySelector('.qblock[data-q="result"]').classList.add('active');
+    document.getElementById('sn').textContent = score + ' / ' + TOTAL;
+    const msgs = [[0,4,'Revise os tópicos errados — você consegue! 💪'],[5,6,'Bom caminho, tá quase lá. 📚'],[7,7,'Muito bem! Praticamente perfeita. 🔥'],[8,8,'100%! Vai arrasar amanhã! 🏆']];
+    document.getElementById('sm').textContent = msgs.find(([a,b]) => score >= a && score <= b)?.[2] || '';
+    document.getElementById('bn').disabled = true;
+    document.getElementById('bp').disabled = true;
+    document.getElementById('qc').textContent = '✓ Fim';
+  }
+
+  function restart() {
+    score = 0; amap = {};
+    document.querySelectorAll('.opt').forEach(o => { o.disabled = false; o.classList.remove('correct','wrong'); });
+    document.querySelectorAll('.qfeedback').forEach(f => {
+      f.classList.remove('show','ok','nok');
+      f.textContent = f.textContent.replace(/^(✅ Correto! |❌ )/, '');
+    });
+    goQ(1);
+  }
+</script>
+</body>
+</html>
